@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amougui Adalbert Ariel - Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<script>
+// Navigation
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Mobile menu
+const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+const mobileMenu = document.getElementById('mobileMenu');
+mobileMenuBtn.addEventListener('click', () => {
+    mobileMenu.classList.toggle('active');
+});
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href'))?.scrollIntoView({ 
+            behavior: 'smooth' 
+        });
+        mobileMenu.classList.remove('active');
+    });
+});
+
+// Particles
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*2}s;animation-duration:${3+Math.random()*2}s`;
+    particlesContainer.appendChild(p);
+}
+
+// Contact form
+document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('Merci pour votre message !');
+    e.target.reset();
+});
+</script>
+
+    <!-- Le HTML complet est disponible dans le fichier portfolio.css créé -->
+    <!-- Copiez tout le contenu du message précédent -->
+</body>
+</html>
